@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<head th:replace="~{plantillas/inicio :: head(~{:: th:block})}">
+    <th:block>
+        <link th:href="@{/css/index.css}" rel="stylesheet">
+    </th:block>
+</head>
+<!-- Llamamos al layout de plantilla.html y le pasamos el bloque <section> como parámetro -->
+<div  th:replace="~{plantillas/inicio :: layout(~{:: #mainContent})}">
+    <div x-data="storeData()" id="mainContent">
+        <h1 class="text-h1 color-green mb-3">Nuevo administrador</h1>
+
+        <div class="white-container">
+
+            <p>Información del administrador</p>
+            <hr>
+
+            <form @submit.prevent="submit" action="/api/portalweb/administradores/" method="post" id="formAdministrador" th:object="${administrador}">
+                <div class="row justify-content-between border-container">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="nombre">Nombre*</label>
+                            <input id="nombre" name="nombre" type="text" class="form-control"
+                                   onkeypress="return /[a-zA-ZáéíóúÁÉÍÓÚñÑ ]/i.test(event.key)"
+                                   maxlength="30"
+                                   placeholder="Nombre" th:field="*{nombre}">
+                        </div>
+                        <div class="form-group mt-3">
+                            <label for="apellidoMaterno">Apellido materno*</label>
+                            <input id="apellidoMaterno" name="apellidoMaterno" type="text" class="form-control"
+                                   onkeypress="return /[a-zA-ZáéíóúÁÉÍÓÚñÑ ]/i.test(event.key)"
+                                   maxlength="30"
+                                   placeholder="Apellido" th:field="*{apellidoMaterno}">
+                        </div>
+                        <div class="form-group mt-3">
+                            <label for="rol">Rol*</label>
+                            <select class="form-select" name="rol" id="rol" aria-label="Default select example" @change="showEspecialidad">
+                                <option selected disabled value="">Selecciona una opción</option>
+                                <option th:each="roles : ${roles}" th:value="${roles.id}" th:text="${roles.nombre}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="apellidoPaterno">Apellido paterno*</label>
+                            <input id="apellidoPaterno" name="apellidoPaterno" type="text" class="form-control"
+                                   onkeypress="return /[a-zA-ZáéíóúÁÉÍÓÚñÑ ]/i.test(event.key)"
+                                   maxlength="30"
+                                   placeholder="Apellido" th:field="*{apellidoPaterno}">
+                        </div>
+                        <div class="form-group mt-3">
+                            <label for="correoElectronico">Correo electrónico*</label>
+                            <input id="correoElectronico" name="correoElectronico" type="text" class="form-control"
+                                   maxlength="100"
+                                   placeholder="prueba@prueba.com" th:field="*{correoElectronico}">
+                        </div>
+                        <div class="form-group mt-3" x-show="isEspecialidad">
+                            <label for="especialidad">Especialidad*</label>
+                            <select class="form-select" name="especialidad" id="especialidad" aria-label="Default select example">
+                                <option selected disabled value="">Selecciona una opción</option>
+                                <option th:each="especialidades : ${especialidades}" th:value="${especialidades.id}" th:text="${especialidades.nombre}"></option>
+
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+                <hr>
+                <p class="text-fields">* Campos obligatorios</p>
+
+                <div class="botons-block">
+                    <button @click="showCancelModal" type="button" class=" btn-cancel">Cancelar</button>
+                    <button type="submit" class="ml-2 btn-save " style="margin-left: 50px">Guardar</button>
+                </div>
+            </form>
+
+        </div>
+
+        <div th:replace="~{plantillas/modalCancelar :: modalCancelar}"></div>
+
+
+    </div>
+</div>
+
+<div th:replace="~{plantillas/inicio :: js(~{:: th:blockjs})}">
+    <th:blockjs>
+        <script th:src="@{/js/administradores/agregar.js}"></script>
+    </th:blockjs>
+</div>
+
+</body>
+</html>

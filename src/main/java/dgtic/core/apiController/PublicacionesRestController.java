@@ -1,0 +1,76 @@
+package dgtic.core.apiController;
+
+
+import dgtic.core.model.datatable.DatatableRequestDto;
+import dgtic.core.model.paciente.dto.PacienteResponseDto;
+import dgtic.core.model.publicacion.dto.PublicacionRequestDto;
+import dgtic.core.model.publicacion.dto.PublicacionResponseDto;
+import dgtic.core.model.usuarioPortalAdministracion.dto.AdministradoresRequestDto;
+import dgtic.core.service.publicacion.PublicacionService;
+import dgtic.core.util.ApiResponse;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@RestController
+@RequestMapping("api/portalweb/publicaciones")
+public class PublicacionesRestController {
+
+    @Autowired
+    private MessageSource messageSource;
+
+
+    @Autowired
+    private PublicacionService publicacionService;
+
+    @GetMapping(value="/", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> datatable(@ModelAttribute("datatable") DatatableRequestDto datatableRequestDto){
+        Map<String, Object> data = publicacionService.datatable(null,datatableRequestDto.getStart(), datatableRequestDto.getLength());
+        Map<String, Object> response = new HashMap<>();
+        System.out.println(data.get("data"));
+        response.put("draw", datatableRequestDto.getDraw());
+        response.put("recordsTotal", data.get("totalData"));
+        response.put("recordsFiltered", data.get("totalFiltered"));
+        response.put("data", data.get("data"));
+        System.out.println(response);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PostMapping("/")
+    public ResponseEntity<ApiResponse<Void>> add(@Valid @ModelAttribute("publicacion") PublicacionRequestDto publicacionRequestDto){
+        publicacionService.validarCrearPublicacion(publicacionRequestDto);
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success("La publicación se ha creado correctamente", null));
+    }
+
+    @GetMapping(value="/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<PublicacionResponseDto>> get(@Positive @PathVariable int id){
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success("ok", publicacionService.obtenerPorId(id)));
+    }
+    @PutMapping(value="/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<Void>> update(@PathVariable int id, @Valid @ModelAttribute("publicacion") PublicacionRequestDto publicacionRequestDto){
+        publicacionService.validarEditarPublicacion(publicacionRequestDto,id);
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success("La publiación se ha editado correctamente", null));
+    }
+
+    @PatchMapping(value="/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<Void>> habilitar(@PathVariable int id ){
+        boolean habilitado =  publicacionService.deshabilitar(id);
+        String message = !habilitado ? "La publicación se deshabilitó correctamente" : "La publicación se habilitó correctamente";
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(message, null));
+    }
+
+    @DeleteMapping(value="/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<Void>> eliminar(@PathVariable int id ){
+        boolean habilitado =  publicacionService.eliminar(id);
+        String message = "La publicación se eliminó correctamente" ;
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(message, null));
+    }
+}

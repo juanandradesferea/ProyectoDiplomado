@@ -1,0 +1,62 @@
+:root {
+    --color-verde-principal: rgb(117, 193, 154);
+    --color-gris-claro: #f4f6f9;
+    --color-gris-intermedio: #E8E6E6;
+    --color-fondo-oscuro: #000000;
+    --color-texto-oscuro: #ffffff;
+}
+
+.section-content{
+    background: white;
+    width: 100%;
+    padding: 20px;
+}
+
+.enlaces{
+    flex-basis: 60%;
+}
+
+.botones{
+    display: flex;
+    flex-basis: 40%;
+    padding-bottom: 5px;
+    justify-content: end;
+}
+
+.icon-container{
+    width: 20px;
+}
+
+.flex-icon{
+    padding: 0;
+    margin-right: 10px ;
+    flex-basis: 5%;
+}
+
+.icon-edit{
+    padding: 0;
+    margin-right: 10px ;
+    width: 2%;
+}
+
+.flex-text{
+    padding: 0;
+    flex-basis: auto;
+    margin:0 ;
+    cursor: pointer;
+}
+
+
+.enlace{
+    text-decoration: none;
+    color: black;
+    background: white;
+    padding: 10px 20px;
+    margin: 0 20px;
+    border-top-color: var(--color-verde-principal) ;
+    border-top-style: solid;
+    border-top-width: 5px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    cursor: pointer;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<head th:replace="~{plantillas/inicio :: head(~{:: th:block})}">
+    <th:block>
+        <link th:href="@{/css/index.css}" rel="stylesheet">
+    </th:block>
+</head>
+<!-- Llamamos al layout de plantilla.html y le pasamos el bloque <section> como parámetro -->
+<div  th:replace="~{plantillas/inicio :: layout(~{:: #mainContent})}">
+    <div x-data="storeData()" id="mainContent">
+        <h1 class="text-h1 color-green mb-3">Nuevo Rol</h1>
+
+        <div class="white-container">
+
+            <p>Información del rol</p>
+            <hr>
+
+            <form @submit.prevent="submit" action="/catalogos/agregarRol" method="post" id="formRol" th:object="${rol}">
+                <div class="row justify-content-between border-container">
+                    <div class="col-6">
+                        <div class="form-group">
+                            <label for="nombre">Nombre del rol</label>
+                            <input id="nombre" name="nombre" type="text" class="form-control" placeholder="Nombre del rol" th:field="*{nombre}">
+                        </div>
+                    </div>
+                </div>
+                <div class="botons-block">
+                    <button @click="showCancelModal" type="button" class=" btn-cancel">Cancelar</button>
+                    <button type="submit" class="ml-2 btn-save " style="margin-left: 50px">Guardar</button>
+                </div>
+            </form>
+
+        </div>
+
+        <div th:replace="~{plantillas/modalCancelar :: modalCancelar}"></div>
+
+
+    </div>
+</div>
+
+<div th:replace="~{plantillas/inicio :: js(~{:: th:blockjs})}">
+    <th:blockjs>
+        <script th:src="@{/js/catalogos/agregarRol.js}"></script>
+    </th:blockjs>
+</div>
+
+</body>
+</html>

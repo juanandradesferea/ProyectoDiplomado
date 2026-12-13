@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<!-- Modal -->
+<div th:fragment="modalCancelar" class="modal fade" id="genericModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="text-center">
+                <h1 class=" py-4 text-h1 color-green mx-3" id="staticBackdropLabel" x-text="modalTitle"></h1>
+            </div>
+            <div class="text-center" >
+                <p>¿Estás seguro qué deseas salir sin guardar los cambios?</p>
+            </div>
+            <div class="text-center py-4">
+                <button type="button" class="btn-cancel" @click="cancelModal" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="pl-3 btn-save" @click="acceptModal" style="margin-left: 50px">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

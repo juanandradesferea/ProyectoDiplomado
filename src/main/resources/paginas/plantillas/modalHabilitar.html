@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<!-- Modal -->
+<div th:fragment="modalHabilitar" class="modal fade" id="modalHabilitar" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="text-center">
+                <h1 class=" py-4 text-h1 color-green mx-3" id="staticBackdropLabel"  x-text="$store.habilitarModal.titulo"></h1>
+            </div>
+            <div class="text-center" x-html="$store.habilitarModal.contenido">
+            </div>
+            <div class="text-center py-4">
+                <button type="button" class="btn-cancel" @click='$store.funcionesHabilitarModal.ocultarModal()' data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="pl-3 btn-save" @click='$store.funcionesHabilitarModal.mandarPeticion()' style="margin-left: 50px">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

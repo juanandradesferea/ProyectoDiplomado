@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<head th:replace="~{plantillas/inicio :: head(~{:: th:block})}">
+    <th:block>
+        <link th:href="@{/css/index.css}" rel="stylesheet">
+    </th:block>
+</head>
+<!-- Llamamos al layout de plantilla.html y le pasamos el bloque <section> como parámetro -->
+<div  th:replace="~{plantillas/inicio :: layout(~{:: #mainContent})}">
+    <div x-data="indexData()" id="mainContent">
+        <h1 class="text-h1 color-green mb-3">Especialidades</h1>
+        <div class="row justify-content-between">
+            <div class="enlaces">
+                <a href="javascript:void(0)" @click="tab(1)" class="enlace">Especialidades</a>
+                <a href="javascript:void(0)" @click="tab(2)" x-show="!especialidadActivo" class="enlace">Roles</a>
+            </div>
+
+            <div class="botones">
+                <div class="icon-container flex-icon">
+                    <img th:src="@{/icons/boton-agregar.png}" class="img-fluid" alt="img">
+                </div>
+                <p @click="addFormRedirect" class="flex-text" x-text="textBtn">Agregar especialidad</p>
+            </div>
+        </div>
+        <div class="section-content" x-show="especialidadActivo">
+            <div th:replace="~{catalogos/components/tableEspecialidad :: tableEspecialidad}">
+
+            </div>
+
+        </div>
+        <div class="section-content" x-show="!especialidadActivo">
+            <h2>Lista de roles</h2>
+            <ul >
+                <li th:each="roles : ${roles}" th:text=" ${roles.nombre}">
+                </li>
+            </ul>
+        </div>
+
+        <div th:replace="~{plantillas/modalHabilitar :: modalHabilitar}"></div>
+        <div th:replace="~{plantillas/modalEliminar :: modalEliminar}"></div>
+
+
+    </div>
+</div>
+
+<div th:replace="~{plantillas/inicio :: js(~{:: th:blockjs})}">
+    <th:blockjs>
+        <script th:src="@{/js/catalogos/index.js}"></script>
+    </th:blockjs>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<head th:replace="~{plantillas/inicio :: head(~{:: th:block})}">
+    <th:block>
+        <meta http-equiv="refresh" content="2;URL=http://localhost:8080/administradores/index">
+    </th:block>
+</head>
+<!-- Llamamos al layout de plantilla.html y le pasamos el bloque <section> como parámetro -->
+<div th:replace="~{plantillas/inicio :: layout(~{:: #mainContent})}">
+
+    <div id="mainContent">
+        <h1>Inicio</h1>
+    </div>
+</div>
+
+<div th:replace="~{plantillas/inicio :: js(~{})}">
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+/*Clases de la plantilla del portal de administracion*/
+
+.layout-menu{
+    display: grid;
+    height: 100vh;
+    grid-template-columns: 20% 1fr;
+    grid-template-rows: 60px 1fr;
+    transition: grid-template-columns 0.4s ease-out;
+    grid-template-areas:
+                "left-menu nav"
+                "left-menu content"
+}
+
+.close-menu{
+    grid-template-columns: 0 1fr;
+}
+
+.menu-checkbox {
+    display: none;
+}
+
+.menu-button {
+    font-size: 30px;
+    cursor: pointer;
+    display: block;
+    padding: 10px;
+    background: #333;
+    color: white;
+    width: max-content;
+}
+
+.list-menu{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.option-menu{
+    padding: 10px ;
+}
+
+/*clases para el contenido de las paginas*/
+.img-style{
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+}
+.container-menu {
+    grid-area: left-menu;
+    overflow: hidden;
+    white-space: nowrap;
+    overflow-y: auto;
+}
+
+.container-nav {
+    grid-area: nav;
+}
+
+.container-content{
+    grid-area: content;
+    background-color: var(--color-gris-claro);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+
+.active{
+    background: var(--color-verde-principal) ;
+}
+
+.text-green{
+    color:  var(--color-verde-principal);
+    font-weight: 500;
+}
+
+.active *{
+    color: white;
+    text-decoration: none;
+}
+
+.inactive *{
+    color: black;
+    text-decoration: none;
+}
+
+.white-container{
+    background: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+}
+
+.border-container{
+    border-radius: 15px;
+    padding: 15px;
+    border: 1px solid var(--color-gris-intermedio);
+}
+
+.botons-block{
+    text-align: center;
+    margin: 20px 0;
+}
+
+.btn-cancel{
+    padding: 10px 30px;
+    color: var(--color-verde-principal) ;
+    background: white;
+    border: 1px solid var(--color-verde-principal) ;
+    border-radius: 10px;
+}
+
+.btn-save{
+    background: var(--color-verde-principal) ;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 10px;
+    border: 1px solid;
+}
+
+.text-h1{
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.text-h2{
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.text-fields{
+    color: var(--color-gris-claro);
+    font-size: 12px;
+}
+
+.color-green{
+    color: var(--color-verde-principal) ;
+}
+
+/** Estilos de switch*/
+
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 55px;
+    height: 25px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 21px;
+    width: 20px;
+    left: 5px;
+    bottom: 2px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: var(--color-verde-principal);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--color-verde-principal);
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/*Estilos datatable*/
+
+.icon-datatable{
+    display: block;
+    width: 50px;
+    margin: 0 auto;
+}
+
+.thead-green th{
+    background: var(--color-verde-principal);
+    text-align: center !important;
+    color: white;
+}
+
+td:has(.celda) {
+    align-content: center;
+    text-align: center;
+}

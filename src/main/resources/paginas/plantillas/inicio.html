@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="es">
+<head th:fragment="head(cssFiles)">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script defer type="module" th:src="@{/js/components/alpine.js}"></script>
+    <link th:href="@{/plugins/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/plugins/datatable/css/datatable.css}" rel="stylesheet">
+
+    <link th:href="@{/css/admin/index.css}" rel="stylesheet">
+    <th:block th:insert="${cssFiles}"></th:block>
+</head>
+<body>
+<div class="layout-menu" id="layout" th:fragment="layout(content)">
+    <aside class="container-menu" id="container-menu" >
+        <h2 class="text-center my-3">Bienvenido</h2>
+        <div>
+            <img th:src="@{/image/LogoPrincipal.png}" class="img-style" alt="">
+        </div>
+        <hr>
+
+        <ul class="list-menu">
+            <li th:each="modulo : ${modulosPortal}" th:classappend="${modulo.nombre == secction} ? 'active' : 'inactive'"
+            class="option-menu">
+                <a th:href="@{|/${modulo.ruta}/index|}" th:text="${modulo.nombre}"></a>
+            </li>
+
+
+        </ul>
+    </aside>
+    <nav class="container-nav" id="container-nav" >
+        <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+
+        <label for="menu-toggle" class="menu-button">
+            ☰
+        </label>
+
+        <ul class="menu-items">
+
+        </ul>
+    </nav>
+
+    <main id="container-content" class="container-content" th:insert="${content}">
+        <img th:src="@{/image/logo_inicio.png}" height="150" width="150"/>
+    </main>
+
+
+</div>
+
+<div th:fragment="js(files)">
+    <script  th:src="@{/plugins/jquery/jquery-3.6.3.js}"></script>
+    <script  th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script  th:src="@{/plugins/jquery-validation/jquery.validate.js}"></script>
+    <script  th:src="@{/plugins/sweetAlert/sweetalert.js}"></script>
+    <script  th:src="@{/plugins/datatable/js/datatable.min.js}"></script>
+    <script  th:src="@{/js/components/mensajes.js}"></script>
+    <script  th:src="@{/js/components/base.js}"></script>
+    <script  th:src="@{/js/components/menu.js}"></script>
+
+    <th:blockjs th:insert="${files}"></th:blockjs>
+</div>
+</body>
+</html>
